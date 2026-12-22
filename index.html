@@ -989,7 +989,7 @@ section {
     <div class="modal-couple">신랑 신상훈 <span>♥</span> 신부 김현지</div>
     <div class="modal-bigdate">05 / 29</div>
     <div class="modal-meta">2027.05.29 토 오후 12시 30분<br>수원 SY컨벤션 9층</div>
-    <button type="button" class="modal-cta" id="modalConfirmBtn">참석 의사 전달하기</button>
+    <a class="modal-cta" id="modalConfirmBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSc9D9Mwd0QmruAn6OJjDVJ7YFJ9-RMVnTQPMPkdMHOx7uYeJw/viewform" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">참석 의사 전달하기</a>
     <button type="button" class="modal-dismiss" id="modalDismiss">닫기</button>
   </div>
 </div>
@@ -1267,7 +1267,6 @@ document.getElementById("modalDismiss").addEventListener("click", () => rsvpModa
 rsvpModal.addEventListener("click", (e) => { if (e.target === rsvpModal) rsvpModal.classList.remove("open"); });
 document.getElementById("modalConfirmBtn").addEventListener("click", () => {
   rsvpModal.classList.remove("open");
-  showToast("참석 의사가 임시 기록됐어요! (배포 시 구글폼/시트 연동)");
 });
 
 document.getElementById("copyInfoBtn").addEventListener("click", () => copyText(CONFIG.shareText, "안내 문구를"));
