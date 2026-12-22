@@ -29,8 +29,8 @@
 
 :root {
   --outer: #FFFFFF;
-  --paper: #FAF8F2;
-  --paper-warm: #F5F1E6;
+  --paper: #FCFBF8;
+  --paper-warm: #F5F3EE;
   --card: #FFFFFF;
   --red: #A81016;
   --red-deep: #8A0B10;
@@ -186,7 +186,7 @@ body {
   padding: 20px 20px 24px;
   text-align: center;
   position: relative;
-  background: linear-gradient(to bottom, #FAF8F2 0%, #FAF8F2 48%, #FAF5E7 100%);
+  background: linear-gradient(to bottom, #FCFBF8 0%, #FCFBF8 55%, #FBF8F0 100%);
 }
 
 .cupid-top-stage {
@@ -689,17 +689,18 @@ section {
   cursor: pointer;
 }
 
-/* RSVP CTA */
+/* RSVP CTA (light airy card!) */
 .rsvp-card {
-  background: var(--red);
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid rgba(168, 16, 22, 0.22);
   border-radius: 14px;
   padding: 32px 22px;
   text-align: center;
-  box-shadow: 0 14px 32px rgba(168, 16, 22, 0.22);
+  box-shadow: 0 10px 26px rgba(43, 38, 36, 0.05);
 }
-.rsvp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-.rsvp-card p { font-size: 13px; opacity: 0.88; line-height: 1.65; margin-bottom: 20px; }
+.rsvp-card h3 { font-size: 18px; font-weight: 600; color: var(--red); margin-bottom: 8px; }
+.rsvp-card p { font-size: 13px; color: var(--sub); line-height: 1.65; margin-bottom: 20px; }
 .rsvp-cta-btn {
   display: inline-flex;
   align-items: center;
@@ -707,11 +708,11 @@ section {
   width: 100%;
   min-height: 48px;
   border-radius: 999px;
-  background: #FFFFFF;
-  color: var(--red);
+  background: var(--red);
+  color: #FFFFFF;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Footer */
