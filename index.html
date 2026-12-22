@@ -1065,7 +1065,7 @@ section {
 <!-- Floating minimalist corner circles -->
 <div class="fab-stack">
   <button type="button" class="fab-circle" id="fabRsvp">참석</button>
-  <button type="button" class="fab-circle" id="fabCoverMode" title="움직이는 커버/원본 사진 전환">모션</button>
+  <a class="fab-circle" href="https://map.naver.com/p/directions/-/127.07491,37.25449,%EC%88%98%EC%9B%90%20SY%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,,PLACE_POI/-/transit" target="_blank" rel="noopener" style="text-decoration:none;">위치</a>
 </div>
 
 <!-- Clean RSVP Popup Modal -->
@@ -1134,27 +1134,15 @@ function copyText(text, label) {
   showToast(ok ? label + " 복사했어요" : label + " 길게 눌러 복사해 주세요");
 }
 
-// Motion toggle on FAB
-let motionOn = true;
-const heroMedia = document.getElementById("heroMedia");
-const fabCoverMode = document.getElementById("fabCoverMode");
-fabCoverMode.addEventListener("click", () => {
-  motionOn = !motionOn;
-  heroMedia.src = motionOn ? "cover.webp" : "cover.jpg";
-  fabCoverMode.textContent = motionOn ? "모션" : "사진";
-  showToast(motionOn ? "움직이는 커버로 바꿨어요" : "원본 정지 사진으로 바꿨어요");
-});
-
 // Cover swap button (optional in mini-app only)
 const coverFileInput = document.getElementById("coverFileInput");
+const heroMedia = document.getElementById("heroMedia");
 const swapCoverBtn = document.getElementById("swapCoverBtn");
 if (swapCoverBtn) swapCoverBtn.addEventListener("click", () => coverFileInput.click());
 coverFileInput.addEventListener("change", (e) => {
   const f = e.target.files[0];
   if (!f) return;
   heroMedia.src = URL.createObjectURL(f);
-  motionOn = false;
-  fabCoverMode.textContent = "사진";
   window.scrollTo({ top: 0, behavior: "smooth" });
   showToast("임시 커버 사진으로 바꿨어요!");
 });
