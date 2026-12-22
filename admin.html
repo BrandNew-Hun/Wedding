@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청첩장 사진 관리 (본인 전용)</title>
+<style>
+  :root {
+    --bg: #2D3A4B;
+    --card: #FAF8F4;
+    --ink: #252B33;
+    --sub: #666E79;
+    --accent: #3F5E82;
+    --danger: #B44848;
+    --line: #E3DFD7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 24px 16px 60px;
+    min-height: 100svh;
+  }
+  .wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  }
+  h1 { font-size: 18px; margin-bottom: 6px; }
+  h2 { font-size: 15px; margin-bottom: 10px; }
+  p.sub { font-size: 13px; color: var(--sub); line-height: 1.6; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--sub); margin: 12px 0 4px; }
+  input[type="text"], input[type="password"] {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--line);
+    border-radius: 8px; font-size: 14px; background: #fff;
+  }
+  button {
+    width: 100%; min-height: 44px; border: none; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-top: 12px;
+  }
+  button.ghost { background: #ECE8E0; color: var(--ink); }
+  button.danger { background: var(--danger); margin-top: 6px; min-height: 36px; font-size: 12px; }
+  .status { font-size: 12.5px; color: var(--accent); margin-top: 10px; line-height: 1.5; white-space: pre-wrap; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .tile { position: relative; border-radius: 8px; overflow: hidden; background: #E9E5DD; }
+  .tile img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .tile button { margin: 0; border-radius: 0; min-height: 30px; font-size: 11px; }
+  a.back { color: #D7E5F3; text-align: center; font-size: 13px; text-decoration: none; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🔒 사진 관리 (본인 전용)</h1>
+    <p class="sub">GitHub 저장소 쓰기 권한이 있는 본인 토큰이 있어야만 업로드·삭제가 됩니다. 토큰은 이 기기 브라우저에만 저장되며 저장소에는 올라가지 않습니다.</p>
+    <label for="repoInput">GitHub 저장소 (예: BrandNew-Hun/Wedding)</label>
+    <input type="text" id="repoInput" placeholder="BrandNew-Hun/Wedding">
+    <label for="branchInput">브랜치</label>
+    <input type="text" id="branchInput" value="main">
+    <label for="tokenInput">GitHub Fine-grained PAT (Contents: Read &amp; Write)</label>
+    <input type="password" id="tokenInput" placeholder="github_pat_...">
+    <button type="button" id="saveCfgBtn">연결 정보 저장 &amp; 불러오기</button>
+    <button type="button" class="ghost" id="clearCfgBtn">이 기기에서 토큰 삭제</button>
+    <div class="status" id="statusBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>커버 사진 교체</h2>
+    <p class="sub">고른 사진이 <code>cover.jpg</code>로 올라갑니다. 반영까지 30초~1분 정도 걸립니다.</p>
+    <input type="file" id="coverInput" accept="image/*" style="margin-top:10px;width:100%;">
+    <button type="button" id="uploadCoverBtn">커버 사진 업로드</button>
+  </div>
+
+  <div class="card">
+    <h2>갤러리 사진 추가 / 삭제</h2>
+    <input type="file" id="galInput" accept="image/*" multiple style="margin-top:6px;width:100%;">
+    <button type="button" id="uploadGalBtn">선택한 사진 추가</button>
+    <div class="grid" id="galList"></div>
+  </div>
+
+  <a class="back" href="./index.html">← 청첩장으로 돌아가기</a>
+</div>
+
+<script>
+const statusBox = document.getElementById("statusBox");
+const repoInput = document.getElementById("repoInput");
+const branchInput = document.getElementById("branchInput");
+const tokenInput = document.getElementById("tokenInput");
+const galList = document.getElementById("galList");
+
+function setStatus(msg) { statusBox.textContent = msg; }
+function getCfg() {
+  return {
+    repo: (localStorage.getItem("wc_repo") || repoInput.value).trim(),
+    branch: (localStorage.getItem("wc_branch") || branchInput.value || "main").trim(),
+    token: (localStorage.getItem("wc_token") || tokenInput.value).trim()
+  };
+}
+(function init() {
+  repoInput.value = localStorage.getItem("wc_repo") || "BrandNew-Hun/Wedding";
+  branchInput.value = localStorage.getItem("wc_branch") || "main";
+  tokenInput.value = localStorage.getItem("wc_token") || "";
+  if (localStorage.getItem("wc_token")) loadGallery();
+})();
+
+document.getElementById("saveCfgBtn").addEventListener("click", () => {
+  localStorage.setItem("wc_repo", repoInput.value.trim());
+  localStorage.setItem("wc_branch", branchInput.value.trim() || "main");
+  localStorage.setItem("wc_token", tokenInput.value.trim());
+  setStatus("저장했어요. 현재 갤러리를 불러옵니다…");
+  loadGallery();
+});
+
+document.getElementById("clearCfgBtn").addEventListener("click", () => {
+  localStorage.removeItem("wc_token");
+  tokenInput.value = "";
+  setStatus("이 기기에서 토큰을 삭제했어요.");
+});
+
+async function ghReq(path, options = {}) {
+  const { repo, token } = getCfg();
+  if (!repo || !token) throw new Error("저장소와 GitHub 토큰을 먼저 입력해 주세요.");
+  const res = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
+    ...options,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      ...(options.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const t = await res.text();
+    throw new Error(`GitHub API 오류 (${res.status}): ${t.slice(0, 180)}`);
+  }
+  return res.json();
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(",")[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function getFileSha(path) {
+  const { branch } = getCfg();
+  try {
+    const data = await ghReq(`contents/${path}?ref=${encodeURIComponent(branch)}`);
+    return data.sha;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function putFile(path, base64Content, message) {
+  const { branch } = getCfg();
+  const sha = await getFileSha(path);
+  const body = { message, content: base64Content, branch };
+  if (sha) body.sha = sha;
+  return ghReq(`contents/${path}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+}
+
+async function loadGallery() {
+  const { repo, branch } = getCfg();
+  try {
+    const data = await ghReq(`contents/data/gallery.json?ref=${encodeURIComponent(branch)}`);
+    const items = JSON.parse(atob(data.content.replace(/\n/g, "")));
+    galList.innerHTML = "";
+    items.forEach((p, idx) => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      const img = document.createElement("img");
+      img.src = `https://raw.githubusercontent.com/${repo}/${branch}/${p}`;
+      img.alt = p;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "danger";
+      btn.textContent = "삭제";
+      btn.addEventListener("click", async () => {
+        const next = items.filter((_, i) => i !== idx);
+        try {
+          await putFile("data/gallery.json", btoa(unescape(encodeURIComponent(JSON.stringify(next, null, 2)))), `Update gallery: remove ${p}`);
+          setStatus(`${p} 목록에서 제거했어요. (약 30~60초 뒤 사이트 반영)`);
+          loadGallery();
+        } catch (err) { setStatus(err.message); }
+      });
+      tile.append(img, btn);
+      galList.appendChild(tile);
+    });
+    setStatus(`갤러리 ${items.length}장 불러옴 ✅`);
+  } catch (err) {
+    setStatus(err.message);
+  }
+}
+
+document.getElementById("uploadCoverBtn").addEventListener("click", async () => {
+  const file = document.getElementById("coverInput").files[0];
+  if (!file) return setStatus("커버로 올릴 사진을 먼저 골라 주세요.");
+  try {
+    setStatus("커버 사진 업로드 중…");
+    const b64 = await fileToBase64(file);
+    await putFile("cover.jpg", b64, "Update cover photo");
+    setStatus("커버 사진(cover.jpg)을 교체했어요! 30초~1분 뒤 반영됩니다.");
+  } catch (err) { setStatus(err.message); }
+});
+
+document.getElementById("uploadGalBtn").addEventListener("click", async () => {
+  const files = Array.from(document.getElementById("galInput").files || []);
+  if (!files.length) return setStatus("추가할 사진을 먼저 골라 주세요.");
+  const { branch } = getCfg();
+  try {
+    setStatus("갤러리 사진 업로드 중…");
+    let items = [];
+    try {
+      const data = await ghReq(`contents/data/gallery.json?ref=${encodeURIComponent(branch)}`);
+      items = JSON.parse(atob(data.content.replace(/\n/g, "")));
+    } catch (e) {}
+    for (const f of files) {
+      const ext = (f.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = `photos/${Date.now()}-${Math.floor(Math.random()*1000)}.${ext}`;
+      const b64 = await fileToBase64(f);
+      await putFile(path, b64, `Add gallery photo ${path}`);
+      items.push(path);
+    }
+    await putFile("data/gallery.json", btoa(unescape(encodeURIComponent(JSON.stringify(items, null, 2)))), "Update gallery.json");
+    setStatus(`${files.length}장 업로드 완료! 30초~1분 뒤 사이트에 반영됩니다.`);
+    loadGallery();
+  } catch (err) { setStatus(err.message); }
+});
+</script>
+</body>
+</html>
