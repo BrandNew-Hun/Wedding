@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>신상훈 ♥ 김현지 결혼합니다 (v3)</title>
+<meta name="description" content="2027년 5월 29일 토요일 오후 12시 30분 · 수원 SY컨벤션 9층">
+<meta property="og:type" content="website">
+<meta property="og:title" content="신상훈 ♥ 김현지 결혼합니다">
+<meta property="og:description" content="2027년 5월 29일 (토) 오후 12시 30분 · 수원 SY컨벤션 9층">
+<meta property="og:image" content="https://brandnew-hun.github.io/Wedding/cover.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root {
+  color-scheme: only light;
+  --bg: #FAF9F7;
+  --card: #FFFFFF;
+  --ink: #262626;
+  --sub: #6E6C68;
+  --muted: #94918C;
+  --line: #E6E3DD;
+  --accent: #C9D2E6;
+  --accent-dark: #5A6B8C;
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: #FAF9F7 url("bg-offwhite.png") repeat;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.65;
+  overflow-x: hidden;
+  color-scheme: only light;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100svh;
+  margin: 0 auto;
+  background: #FAF9F7 url("bg-offwhite.png") repeat;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+.baked { display: block; width: 100%; height: auto; }
+
+/* Intro frame photo (landscape editorial) */
+.intro-photo-wrap {
+  padding: 0 42px 24px;
+  text-align: center;
+}
+.intro-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Editorial monochrome story filmstrip */
+.story-strip {
+  padding: 12px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.story-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #EAE7E2;
+}
+.story-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(100%) contrast(1.04);
+  display: block;
+}
+
+/* 3-col gallery grid (admin.html compatible!) */
+.gal-wrap { padding: 8px 18px 42px; }
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.gal-item {
+  border: 0;
+  background: #ECEAE5;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.gal-item:active img { transform: scale(1.04); }
+.gal-empty {
+  grid-column: 1 / -1;
+  padding: 18px 0 6px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Map & buttons */
+.map-wrap { padding: 6px 24px 36px; }
+.map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.map-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.map-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Contact drawer */
+.contact-box {
+  margin: 0 24px 36px;
+  text-align: center;
+}
+.contact-toggle {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.contact-panel {
+  display: none;
+  margin-top: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 16px;
+  text-align: left;
+}
+.contact-panel.open { display: block; }
+.c-group { font-size: 11px; color: var(--accent-dark); font-weight: 600; margin: 8px 0 4px; }
+.c-group:first-child { margin-top: 0; }
+.c-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #F2EFEA;
+  font-size: 12.5px;
+}
+.c-row:last-child { border-bottom: 0; }
+.c-btns { display: flex; gap: 6px; }
+.c-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--sub);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+/* Periwinkle Blue Accordion (thecez.com signature!) */
+.acc-wrap { padding: 0 24px 12px; }
+.acc-head {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.acc-head span.chev { transition: transform 0.25s; font-size: 12px; }
+.acc-head[aria-expanded="true"] span.chev { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  padding: 16px 18px;
+}
+.acc-body.open { display: block; }
+.acc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #F2EFEA;
+  font-size: 12.5px;
+}
+.acc-item:last-child { border-bottom: 0; }
+.acc-meta { color: var(--sub); font-size: 12px; }
+.acc-copy {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #FAF9F7;
+  color: var(--ink);
+  font-size: 11.5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Share & RSVP buttons */
+.action-bar { padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.share-btn, .rsvp-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rsvp-btn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+/* Footer */
+.footer {
+  padding: 46px 24px 18px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.footer-mark {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  color: var(--sub);
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.ver-links {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 11.5px;
+}
+.ver-links a { color: var(--sub); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+
+/* Floating pills (bottom right) */
+.fabs {
+  position: fixed;
+  right: max(14px, calc((100vw - 480px)/2 + 14px));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+.fab-pill {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  font-family: inherit;
+}
+.fab-pill.primary { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 86svh; object-fit: contain; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  background: rgba(38, 38, 38, 0.92);
+  color: #FFFFFF;
+  font-size: 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 120;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <!-- 1. HERO (Baked 2x Retina PNG) -->
+  <img class="baked" src="v3-hero.png" alt="Sanghun : Hyeonji">
+
+  <!-- 2. COUPLE INTRO (Baked 2x Retina PNG) -->
+  <img class="baked" src="v3-intro.png" alt="Sanghun & Hyeonji">
+  <div class="intro-photo-wrap">
+    <img class="intro-photo" src="../cover.jpg" alt="신상훈 ♥ 김현지">
+  </div>
+
+  <!-- 3. GREETING & PARENTS (Baked 2x Retina PNG) -->
+  <img class="baked" src="v3-greeting.png" alt="상훈 현지 결혼식에 초대합니다">
+
+  <!-- 4. MONOCHROME EDITORIAL FRAME -->
+  <div class="story-strip">
+    <div class="story-frame">
+      <img src="../cover.jpg" alt="흑백 웨딩 스냅">
+    </div>
+  </div>
+
+  <!-- 5. 3x3 GALLERY (synced with admin.html / ../data/gallery.json) -->
+  <section class="gal-wrap">
+    <div class="gal-grid" id="galGrid"></div>
+  </section>
+
+  <!-- 6. VENUE / DATE / INFO (Baked 2x Retina PNG) -->
+  <img class="baked" src="v3-venue.png" alt="수원 SY컨벤션 오시는 길 및 주차 안내">
+
+  <div class="map-wrap">
+    <img class="map-img" src="../map-b.png" alt="수원 SY컨벤션 약도 (홈플러스 영통점 포함)">
+    <div class="map-btns">
+      <a class="map-btn" href="https://map.kakao.com/link/to/수원SY컨벤션웨딩홀,37.25449,127.07491" target="_blank" rel="noopener">카카오맵</a>
+      <a class="map-btn" href="https://map.naver.com/p/directions/-/127.07491,37.25449,%EC%88%98%EC%9B%90%20SY%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,,PLACE_POI/-/transit" target="_blank" rel="noopener">네이버지도</a>
+    </div>
+  </div>
+
+  <!-- 7. CONTACT -->
+  <div class="contact-box">
+    <button type="button" class="contact-toggle" id="contactBtn">혼주 · 신랑신부 연락처 보기</button>
+    <div class="contact-panel" id="contactPanel">
+      <div class="c-group">신랑측</div>
+      <div class="c-row"><span>신랑 신상훈</span><div class="c-btns"><a class="c-btn" href="tel:01087841576">전화</a><a class="c-btn" href="sms:01087841576">문자</a></div></div>
+      <div class="c-row"><span>아버지 신웅기</span><div class="c-btns"><a class="c-btn" href="tel:01041561577">전화</a><a class="c-btn" href="sms:01041561577">문자</a></div></div>
+      <div class="c-row"><span>어머니 정현희</span><div class="c-btns"><a class="c-btn" href="tel:01032661576">전화</a><a class="c-btn" href="sms:01032661576">문자</a></div></div>
+      <div class="c-group">신부측</div>
+      <div class="c-row"><span>신부 김현지</span><div class="c-btns"><a class="c-btn" href="tel:01043749697">전화</a><a class="c-btn" href="sms:01043749697">문자</a></div></div>
+      <div class="c-row"><span>아버지 김태수</span><div class="c-btns"><a class="c-btn" href="tel:01065389697">전화</a><a class="c-btn" href="sms:01065389697">문자</a></div></div>
+      <div class="c-row"><span>어머니 강선하</span><div class="c-btns"><a class="c-btn" href="tel:01095389697">전화</a><a class="c-btn" href="sms:01095389697">문자</a></div></div>
+    </div>
+  </div>
+
+  <!-- 8. PERIWINKLE BLUE ACCORDION (thecez.com style) -->
+  <div class="acc-wrap">
+    <button type="button" class="acc-head" id="accBtn" aria-expanded="false">
+      <span>마음 전하실 곳</span>
+      <span class="chev">⌄</span>
+    </button>
+    <div class="acc-body" id="accBody">
+      <div class="acc-item">
+        <div><strong>신랑 신상훈</strong><div class="acc-meta">계좌 등록 예정</div></div>
+        <button type="button" class="acc-copy" data-copy="계좌 등록 예정">복사</button>
+      </div>
+      <div class="acc-item">
+        <div><strong>신랑 부 신웅기</strong><div class="acc-meta">계좌 등록 예정</div></div>
+        <button type="button" class="acc-copy" data-copy="계좌 등록 예정">복사</button>
+      </div>
+      <div class="acc-item">
+        <div><strong>신랑 모 정현희</strong><div class="acc-meta">계좌 등록 예정</div></div>
+        <button type="button" class="acc-copy" data-copy="계좌 등록 예정">복사</button>
+      </div>
+      <div class="acc-item">
+        <div><strong>신부 김현지</strong><div class="acc-meta">계좌 등록 예정</div></div>
+        <button type="button" class="acc-copy" data-copy="계좌 등록 예정">복사</button>
+      </div>
+      <div class="acc-item">
+        <div><strong>신부 부 김태수</strong><div class="acc-meta">계좌 등록 예정</div></div>
+        <button type="button" class="acc-copy" data-copy="계좌 등록 예정">복사</button>
+      </div>
+      <div class="acc-item">
+        <div><strong>신부 모 강선하</strong><div class="acc-meta">계좌 등록 예정</div></div>
+        <button type="button" class="acc-copy" data-copy="계좌 등록 예정">복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. RSVP & SHARE -->
+  <div class="action-bar">
+    <a class="rsvp-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc9D9Mwd0QmruAn6OJjDVJ7YFJ9-RMVnTQPMPkdMHOx7uYeJw/viewform" target="_blank" rel="noopener">참석 여부 전달하기</a>
+    <button type="button" class="share-btn" id="shareBtn">공유하기 ↗</button>
+  </div>
+
+  <!-- 10. FOOTER -->
+  <footer class="footer">
+    <div class="footer-mark">S &amp; H</div>
+    <div>curated by Sanghun &amp; Hyeonji</div>
+    <div>2027.05.29 · SUWON SY CONVENTION</div>
+    <div class="ver-links">
+      <a href="../">v1 (슬레이트 블루)</a>
+      <a href="../v2/">v2 (큐피드 봉투)</a>
+    </div>
+  </footer>
+</main>
+
+<!-- Floating bottom pills -->
+<div class="fabs">
+  <a class="fab-pill primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc9D9Mwd0QmruAn6OJjDVJ7YFJ9-RMVnTQPMPkdMHOx7uYeJw/viewform" target="_blank" rel="noopener">참석</a>
+  <a class="fab-pill" href="https://map.naver.com/p/directions/-/127.07491,37.25449,%EC%88%98%EC%9B%90%20SY%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,,PLACE_POI/-/transit" target="_blank" rel="noopener">위치</a>
+  <button type="button" class="fab-pill" id="bgmBtn" aria-label="배경음악">♪</button>
+</div>
+
+<audio id="bgmAudio" src="../bgm.mp3" loop preload="metadata"></audio>
+<div class="lightbox" id="lightbox"><img id="lbImg" src="" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const toastEl = document.getElementById('toast');
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+
+// Contact toggle
+document.getElementById('contactBtn').addEventListener('click', () => {
+  document.getElementById('contactPanel').classList.toggle('open');
+});
+
+// Account accordion
+const accBtn = document.getElementById('accBtn');
+const accBody = document.getElementById('accBody');
+accBtn.addEventListener('click', () => {
+  const open = accBody.classList.toggle('open');
+  accBtn.setAttribute('aria-expanded', String(open));
+});
+
+// Copy buttons
+document.querySelectorAll('.acc-copy').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.copy;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(() => showToast('복사되었습니다')).catch(() => showToast(val));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('복사되었습니다');
+    }
+  });
+});
+
+// Share button
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const url = location.href;
+  if (navigator.share) {
+    navigator.share({ title: '신상훈 ♥ 김현지 결혼합니다', text: '2027.05.29 (토) 오후 12시 30분 · 수원 SY컨벤션', url }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast('청첩장 링크를 복사했어요!'));
+  } else {
+    showToast('링크가 준비됐어요');
+  }
+});
+
+// Gallery sync with ../data/gallery.json
+const galGrid = document.getElementById('galGrid');
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+lb.addEventListener('click', () => lb.classList.remove('open'));
+
+fetch('../data/gallery.json?t=' + Date.now())
+  .then(r => r.json())
+  .then(data => {
+    const photos = (data.photos && data.photos.length) ? data.photos : [{ url: '../cover.jpg', caption: '웨딩 사진' }];
+    const slots = Math.max(9, Math.ceil(photos.length / 3) * 3);
+    for (let i = 0; i < slots; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gal-item';
+      if (photos[i]) {
+        const src = photos[i].url.startsWith('http') ? photos[i].url : '../' + photos[i].url.replace(/^\.?\//, '');
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = photos[i].caption || '웨딩 사진';
+        btn.appendChild(im);
+        btn.addEventListener('click', () => { lbImg.src = src; lb.classList.add('open'); });
+      } else {
+        btn.disabled = true;
+        btn.style.cursor = 'default';
+        btn.style.opacity = '0.45';
+      }
+      galGrid.appendChild(btn);
+    }
+    if (photos.length <= 1) {
+      const p = document.createElement('div');
+      p.className = 'gal-empty';
+      p.textContent = 'admin.html에서 사진을 추가하면 이곳에 자동으로 채워집니다';
+      galGrid.appendChild(p);
+    }
+  })
+  .catch(() => {});
+
+// BGM toggle
+const bgm = document.getElementById('bgmAudio');
+const bgmBtn = document.getElementById('bgmBtn');
+let playing = false;
+bgmBtn.addEventListener('click', () => {
+  if (!playing) {
+    bgm.play().then(() => { playing = true; bgmBtn.textContent = '⏸'; }).catch(() => {});
+  } else {
+    bgm.pause(); playing = false; bgmBtn.textContent = '♪';
+  }
+});
+</script>
+</body>
+</html>
