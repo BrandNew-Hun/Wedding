@@ -487,6 +487,42 @@ section {
   line-height: 1.65;
 }
 
+/* Contact (minimalist rows matching reference!) */
+.contact-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--body-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+.contact-role {
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.contact-name {
+  font-size: 14px;
+  color: var(--cream);
+  margin-top: 2px;
+}
+.contact-btns {
+  display: flex;
+  gap: 6px;
+}
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--body-line);
+  border-radius: 999px;
+  color: var(--cream-sub);
+  text-decoration: none;
+  font-size: 12px;
+}
+
 /* Accounts (flat minimalist style matching reference!) */
 .acct-section-label {
   font-size: 13px;
@@ -931,6 +967,44 @@ section {
           <dd id="parkingDesc">본건물(보보스프라자) · 영통공영주차장 · 플러스타운 · 홈플러스 영통점 (2시간 무료)</dd>
         </div>
       </dl>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="reveal">
+      <h2 class="sec-heading">CONTACT</h2>
+      <p class="cal-sub">전화 또는 문자로 마음을 전하세요</p>
+
+      <div class="acct-section-label">신랑측</div>
+      <div class="contact-row">
+        <div><div class="contact-role">신랑</div><div class="contact-name">신상훈</div></div>
+        <div class="contact-btns">
+          <a class="contact-btn" href="tel:01087841576">전화</a>
+          <a class="contact-btn" href="sms:01087841576">문자</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div><div class="contact-role">신랑 아버지</div><div class="contact-name">신웅기</div></div>
+        <div class="contact-btns">
+          <a class="contact-btn" href="tel:01041561577">전화</a>
+          <a class="contact-btn" href="sms:01041561577">문자</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div><div class="contact-role">신랑 어머니</div><div class="contact-name">정현희</div></div>
+        <div class="contact-btns">
+          <a class="contact-btn" href="tel:01032661576">전화</a>
+          <a class="contact-btn" href="sms:01032661576">문자</a>
+        </div>
+      </div>
+
+      <div class="acct-section-label">신부측</div>
+      <div class="contact-row">
+        <div><div class="contact-role">신부</div><div class="contact-name">김현지</div></div>
+        <div class="contact-btns">
+          <a class="contact-btn" href="tel:01043749697">전화</a>
+          <a class="contact-btn" href="sms:01043749697">문자</a>
+        </div>
+      </div>
     </section>
 
     <!-- ACCOUNTS -->
