@@ -180,26 +180,55 @@ body {
 }
 
 /* =========================
-   OPEN RED ENVELOPE
+   OPEN RED ENVELOPE + CUPIDS
    ========================= */
 .envelope-section {
-  padding: 58px 20px 30px;
+  padding: 20px 20px 24px;
   text-align: center;
   position: relative;
+  background: linear-gradient(to bottom, #FAF8F2 0%, #FAF8F2 48%, #FAF5E7 100%);
 }
 
-.doodles-top {
+.cupid-top-stage {
   position: relative;
-  height: 44px;
-  max-width: 340px;
-  margin: 0 auto -12px;
+  height: 155px;
+  max-width: 400px;
+  margin: 0 auto -36px;
 }
+
+.cupid-trumpet {
+  position: absolute;
+  right: 2px;
+  top: 6px;
+  width: 176px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cupid-bow-stage {
+  position: relative;
+  height: 220px;
+  max-width: 400px;
+  margin: 26px auto 0;
+}
+
+.cupid-bow {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 158px;
+  height: auto;
+  pointer-events: none;
+}
+
 .doodle {
   position: absolute;
   color: var(--red);
-  opacity: 0.85;
+  opacity: 0.9;
+  pointer-events: none;
 }
-.doodle.gray { color: #7C7570; opacity: 0.7; }
+.doodle.gray { color: #7C7570; opacity: 0.72; }
 
 .envelope-wrap {
   position: relative;
@@ -207,6 +236,7 @@ body {
   height: 230px;
   margin: 0 auto;
   transform: rotate(-4deg);
+  z-index: 2;
 }
 
 .env-back {
@@ -805,12 +835,13 @@ footer {
     </p>
   </header>
 
-  <!-- OPEN CRIMSON ENVELOPE -->
+  <!-- OPEN CRIMSON ENVELOPE + CUPIDS -->
   <div class="envelope-section reveal">
-    <div class="doodles-top" aria-hidden="true">
-      <svg class="doodle" style="left:60px;top:6px;width:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
-      <svg class="doodle gray" style="left:16px;top:24px;width:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1 0 6 3 3 0 0 1-3 3 3 3 0 0 1-6 0 3 3 0 0 1-3-3 3 3 0 0 1 0-6 3 3 0 0 1 3-3 3 3 0 0 1 3-3z"/></svg>
-      <svg class="doodle" style="right:68px;top:0;width:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+    <div class="cupid-top-stage">
+      <svg class="doodle" style="left:118px;top:92px;width:20px;transform:rotate(-12deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle" style="left:176px;top:86px;width:13px;transform:rotate(14deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle gray" style="left:10px;top:148px;width:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1 0 6 3 3 0 0 1-3 3 3 3 0 0 1-6 0 3 3 0 0 1-3-3 3 3 0 0 1 0-6 3 3 0 0 1 3-3 3 3 0 0 1 3-3z"/></svg>
+      <img class="cupid-trumpet" src="cupid-trumpet.png" alt="" aria-hidden="true">
     </div>
 
     <div class="envelope-wrap">
@@ -828,7 +859,20 @@ footer {
       <div class="wax-seal">S♥H</div>
     </div>
 
+    <div class="cupid-bow-stage">
+      <img class="cupid-bow" src="cupid-bow.png" alt="" aria-hidden="true">
+      <svg class="doodle gray" style="right:112px;top:18px;width:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1 0 6 3 3 0 0 1-3 3 3 3 0 0 1-6 0 3 3 0 0 1-3-3 3 3 0 0 1 0-6 3 3 0 0 1 3-3 3 3 0 0 1 3-3z"/></svg>
+      <svg class="doodle" style="left:192px;top:112px;width:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle" style="left:162px;top:164px;width:20px;transform:rotate(-8deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle" style="right:118px;top:210px;width:14px;transform:rotate(12deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+    </div>
+
     <p class="invite-note">저희 결혼식에 초대합니다.</p>
+    <div style="position:relative;height:78px;max-width:340px;margin:0 auto;">
+      <svg class="doodle" style="left:98px;top:0;width:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle" style="left:58px;top:36px;width:19px;transform:rotate(-10deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle gray" style="left:28px;top:58px;width:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1 0 6 3 3 0 0 1-3 3 3 3 0 0 1-6 0 3 3 0 0 1-3-3 3 3 0 0 1 0-6 3 3 0 0 1 3-3 3 3 0 0 1 3-3z"/></svg>
+    </div>
   </div>
 
   <!-- PAPER-CLIP CARD -->
