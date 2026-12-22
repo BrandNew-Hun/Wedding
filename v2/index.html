@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신상훈 ♥ 김현지 결혼합니다 (v2)</title>
+<meta property="og:title" content="신상훈 ♥ 김현지 결혼합니다">
+<meta property="og:description" content="2027년 5월 29일(토) 오후 12시 30분 · 수원 SY컨벤션 9층">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brandnew-hun.github.io/Wedding/v2/">
+<meta property="og:image" content="https://brandnew-hun.github.io/Wedding/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1799">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brandnew-hun.github.io/Wedding/cover.jpg">
+<style>
+/*
+  v2: Warm Cream Paper & Cherry-Crimson Love Letter aesthetic
+  Inspired by mcard.luvle.kr/294:
+  - Quoted italic "Wedding invitation" masthead
+  - Framed studio portrait flanked by crimson hearts
+  - Open crimson envelope with tilted Save-the-Date card + silver wax seal
+  - Paper-clip white invitation card with full 6-person verified contacts
+  - Gallery grid, minimalist crimson calendar, live DAY:HOUR:MIN:SEC countdown
+  - SY Convention Location + Homeplus-included map + Naver Map directions FAB
+  - Live Google Form RSVP + original wedding BGM (bgm.mp3)
+*/
+
+:root {
+  --outer: #FFFFFF;
+  --paper: #FAF8F2;
+  --paper-warm: #F5F1E6;
+  --card: #FFFFFF;
+  --red: #A81016;
+  --red-deep: #8A0B10;
+  --ink: #2B2624;
+  --sub: #6D6560;
+  --muted: #9A928C;
+  --line: #E8E2D7;
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "Bodoni Moda", "Hahmlet", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--outer);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--outer);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100svh;
+  margin: 0 auto;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(43, 38, 36, 0.08);
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   HERO (Love Letter Masthead)
+   ========================= */
+.hero {
+  padding: 46px 24px 36px;
+  text-align: center;
+  position: relative;
+}
+
+.masthead {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.masthead .quote {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  color: var(--red);
+  line-height: 1;
+  position: absolute;
+  top: -12px;
+  font-style: italic;
+}
+.masthead .quote.left { left: -28px; }
+.masthead .quote.right { right: -28px; }
+
+.masthead-main {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.masthead-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+.frame-wrap {
+  position: relative;
+  width: 248px;
+  margin: 0 auto;
+}
+
+.hero-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #FFFFFF;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(43, 38, 36, 0.12);
+}
+
+.hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+}
+
+/* Hand-drawn flanking hearts */
+.side-heart {
+  position: absolute;
+  color: var(--red);
+  pointer-events: none;
+}
+.side-heart.h1 { top: 10px; right: -34px; width: 16px; transform: rotate(12deg); }
+.side-heart.h2 { top: 44px; right: -42px; width: 24px; transform: rotate(-10deg); }
+.side-heart.h3 { bottom: 48px; left: -38px; width: 18px; transform: rotate(-14deg); }
+.side-heart.h4 { bottom: 14px; left: -30px; width: 22px; transform: rotate(8deg); }
+
+.hero-date {
+  margin-top: 28px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+.hero-caption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--sub);
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+/* =========================
+   OPEN RED ENVELOPE
+   ========================= */
+.envelope-section {
+  padding: 58px 20px 30px;
+  text-align: center;
+  position: relative;
+}
+
+.doodles-top {
+  position: relative;
+  height: 44px;
+  max-width: 340px;
+  margin: 0 auto -12px;
+}
+.doodle {
+  position: absolute;
+  color: var(--red);
+  opacity: 0.85;
+}
+.doodle.gray { color: #7C7570; opacity: 0.7; }
+
+.envelope-wrap {
+  position: relative;
+  width: 284px;
+  height: 230px;
+  margin: 0 auto;
+  transform: rotate(-4deg);
+}
+
+.env-back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 158px;
+  background: var(--red-deep);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 18px 34px rgba(138, 11, 16, 0.22);
+}
+
+.env-flap-open {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 156px;
+  height: 76px;
+  background: var(--red);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.env-letter {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 36px;
+  height: 176px;
+  background: #FFFFFF;
+  transform: rotate(-5deg);
+  padding: 20px 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+.env-letter .eyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--sub);
+}
+.env-letter .big {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.env-letter .couple {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.env-letter .tiny {
+  margin-top: 16px;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.env-front-left {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 158px;
+  background: var(--red);
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+}
+.env-front-right {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 158px;
+  background: #9B0E14;
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+}
+.env-front-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 158px;
+  background: #B3131A;
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+}
+
+/* Silver embossed wax seal */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #E7E8EC 0%, #BFC3CB 48%, #989DA6 100%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: #5C616A;
+  letter-spacing: 0.04em;
+}
+.wax-seal::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.invite-note {
+  margin: 56px 0 36px;
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* =========================
+   PAPER-CLIP WHITE CARD
+   ========================= */
+.clip-card-wrap {
+  position: relative;
+  margin: 28px 20px 56px;
+  padding-top: 20px;
+}
+
+.paperclip {
+  position: absolute;
+  top: 0;
+  right: 26px;
+  z-index: 3;
+  color: #8C8D92;
+  pointer-events: none;
+}
+
+.clip-card {
+  background: var(--card);
+  border-radius: 4px;
+  padding: 40px 24px 34px;
+  box-shadow: 0 12px 30px rgba(43, 38, 36, 0.07);
+  text-align: center;
+}
+
+.greeting-copy {
+  font-size: 14px;
+  line-height: 2.2;
+  color: var(--ink);
+  word-break: keep-all;
+  margin-bottom: 28px;
+}
+
+.family-list {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.family-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.family-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.family-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--red);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.contact-toggle-btn {
+  margin-top: 20px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.contact-panel {
+  display: none;
+  margin-top: 14px;
+  text-align: left;
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+}
+.contact-panel.open { display: block; }
+.c-group-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--red);
+  margin: 10px 0 4px;
+}
+.c-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #F0ECE4;
+  font-size: 13px;
+}
+.c-btns { display: flex; gap: 6px; }
+.c-btn {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* =========================
+   SECTIONS
+   ========================= */
+section {
+  padding: 48px 22px;
+  text-align: center;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+/* Gallery */
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gal-cell {
+  aspect-ratio: 1 / 1;
+  background: var(--paper-warm);
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+}
+.gal-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+/* Calendar + live D:H:M:S */
+.cal-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 28px 20px;
+  box-shadow: 0 10px 26px rgba(43, 38, 36, 0.05);
+}
+.cal-head {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.cal-sub {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 20px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.cal-dn { font-size: 11.5px; color: var(--muted); }
+.cal-c {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  position: relative;
+}
+.cal-c.wedding { color: #FFFFFF; font-weight: 700; }
+.cal-c.wedding::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.cal-c.wedding span { position: relative; z-index: 1; }
+
+.timer-table {
+  margin: 22px auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+}
+.t-box { min-width: 44px; }
+.t-lbl { font-size: 9.5px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 4px; }
+.t-num { font-family: var(--font-serif); font-size: 24px; color: var(--ink); line-height: 1; }
+.t-sep { font-family: var(--font-serif); font-size: 20px; color: var(--red); padding-bottom: 2px; }
+.dday-line { font-size: 13px; color: var(--sub); }
+.dday-line strong { color: var(--red); }
+
+/* Location */
+.venue-addr { font-size: 13.5px; color: var(--sub); margin-top: -12px; }
+.venue-name { font-size: 17px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+.venue-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--red);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.map-box {
+  margin-top: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(43, 38, 36, 0.06);
+  cursor: zoom-in;
+}
+.map-box img { width: 100%; height: auto; display: block; }
+.nav-row {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.nav-btn {
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.info-card {
+  margin-top: 20px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--sub);
+  line-height: 1.75;
+  box-shadow: 0 6px 18px rgba(43, 38, 36, 0.04);
+}
+.info-card strong { color: var(--red); display: block; font-size: 12.5px; margin-bottom: 2px; }
+.info-card div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid #F0ECE4; }
+
+/* Accounts Accordion */
+.acc {
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(43, 38, 36, 0.04);
+}
+.acc-head {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  background: var(--card);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+.acc-body { display: none; padding: 0 18px 14px; border-top: 1px solid #F0ECE4; }
+.acc.open .acc-body { display: block; }
+.acct-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #F0ECE4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.acct-row:last-child { border-bottom: none; }
+.acct-who { font-size: 13px; font-weight: 500; }
+.acct-num { font-size: 12.5px; color: var(--sub); }
+.copy-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+/* RSVP CTA */
+.rsvp-card {
+  background: var(--red);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 32px 22px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(168, 16, 22, 0.22);
+}
+.rsvp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.rsvp-card p { font-size: 13px; opacity: 0.88; line-height: 1.65; margin-bottom: 20px; }
+.rsvp-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--red);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 24px 20px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.v-switch {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 12.5px;
+}
+
+/* Floating corner circles */
+.fab-stack {
+  position: fixed;
+  right: max(16px, calc((100vw - 480px) / 2 + 16px));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fab-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 16, 22, 0.22);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--red);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(43, 38, 36, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Lightbox & Toast */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(25, 20, 20, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 86vh; border-radius: 6px; background: #FFFFFF; }
+.lightbox-close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.4);
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(43, 38, 36, 0.92);
+  color: #FFFFFF;
+  font-size: 13px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 260;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="../bgm.mp3" loop preload="auto"></audio>
+
+<main class="sheet">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="masthead">
+      <span class="quote left">“</span>
+      <div class="masthead-main">Wedding</div>
+      <div class="masthead-sub">invitation</div>
+      <span class="quote right">”</span>
+    </div>
+
+    <div class="frame-wrap">
+      <svg class="side-heart h1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.9 8.9 2.6 5.5 6 5.5c2 0 3.5 1.1 4.4 2.5C11.3 6.6 12.8 5.5 14.8 5.5c3.4 0 5.1 3.4 3.6 6.5-2.1 4.3-6.4 9-6.4 9z"/></svg>
+      <svg class="side-heart h2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.9 8.9 2.6 5.5 6 5.5c2 0 3.5 1.1 4.4 2.5C11.3 6.6 12.8 5.5 14.8 5.5c3.4 0 5.1 3.4 3.6 6.5-2.1 4.3-6.4 9-6.4 9z"/></svg>
+      <svg class="side-heart h3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.9 8.9 2.6 5.5 6 5.5c2 0 3.5 1.1 4.4 2.5C11.3 6.6 12.8 5.5 14.8 5.5c3.4 0 5.1 3.4 3.6 6.5-2.1 4.3-6.4 9-6.4 9z"/></svg>
+      <svg class="side-heart h4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9C.9 8.9 2.6 5.5 6 5.5c2 0 3.5 1.1 4.4 2.5C11.3 6.6 12.8 5.5 14.8 5.5c3.4 0 5.1 3.4 3.6 6.5-2.1 4.3-6.4 9-6.4 9z"/></svg>
+      <div class="hero-frame">
+        <img src="../cover.webp" alt="신상훈 ♥ 김현지">
+      </div>
+    </div>
+
+    <div class="hero-date">2027.05.29</div>
+    <p class="hero-caption">
+      With love, we invite you to the first page of our journey together.<br>
+      a moment we will cherish forever.
+    </p>
+  </header>
+
+  <!-- OPEN CRIMSON ENVELOPE -->
+  <div class="envelope-section reveal">
+    <div class="doodles-top" aria-hidden="true">
+      <svg class="doodle" style="left:60px;top:6px;width:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+      <svg class="doodle gray" style="left:16px;top:24px;width:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1 0 6 3 3 0 0 1-3 3 3 3 0 0 1-6 0 3 3 0 0 1-3-3 3 3 0 0 1 0-6 3 3 0 0 1 3-3 3 3 0 0 1 3-3z"/></svg>
+      <svg class="doodle" style="right:68px;top:0;width:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-8.5C1.7 9.5 3.3 6 6.5 6c1.9 0 3.2 1 4 2.4.8-1.4 2.1-2.4 4-2.4 3.2 0 4.8 3.5 3.5 6.5-2 4.1-6 8.5-6 8.5z"/></svg>
+    </div>
+
+    <div class="envelope-wrap">
+      <div class="env-back"></div>
+      <div class="env-flap-open"></div>
+      <div class="env-letter">
+        <div class="eyebrow">SAVE THE DATE</div>
+        <div class="big">2027 MAY 29th</div>
+        <div class="couple">신상훈 &amp; 김현지</div>
+        <div class="tiny">YOU ARE INVITED<br>PLEASE JOIN US FOR THE WEDDING</div>
+      </div>
+      <div class="env-front-left"></div>
+      <div class="env-front-right"></div>
+      <div class="env-front-bottom"></div>
+      <div class="wax-seal">S♥H</div>
+    </div>
+
+    <p class="invite-note">저희 결혼식에 초대합니다.</p>
+  </div>
+
+  <!-- PAPER-CLIP CARD -->
+  <div class="clip-card-wrap reveal">
+    <svg class="paperclip" width="28" height="62" viewBox="0 0 28 62" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M18 14v32a6 6 0 0 1-12 0V12a9 9 0 0 1 18 0v30a12 12 0 0 1-24 0V18"/>
+    </svg>
+    <div class="clip-card">
+      <p class="greeting-copy">
+        함께 나누는 이야기가 즐겁고<br>
+        모든 순간이 편안한 사람<br><br>
+        서로에게 다정한 친구이자 동반자가 되어<br>
+        평생을 같이 걸어가려 합니다.<br>
+        싱그러운 5월의 날, 귀한 걸음으로<br>
+        함께해 주시면 오래도록 간직하겠습니다.
+      </p>
+
+      <div class="family-list">
+        <div class="family-row">
+          <span>신웅기 · 정현희의 장남</span>
+          <strong>신상훈</strong>
+          <a class="family-call" href="tel:01087841576" aria-label="신랑 전화">☎</a>
+        </div>
+        <div class="family-row">
+          <span>김태수 · 강선하의 장녀</span>
+          <strong>김현지</strong>
+          <a class="family-call" href="tel:01043749697" aria-label="신부 전화">☎</a>
+        </div>
+      </div>
+
+      <button type="button" class="contact-toggle-btn" id="contactToggle">혼주에게 연락하기</button>
+      <div class="contact-panel" id="contactPanel">
+        <div class="c-group-lbl">신랑측</div>
+        <div class="c-row"><span>신랑 신상훈</span><div class="c-btns"><a class="c-btn" href="tel:01087841576">전화</a><a class="c-btn" href="sms:01087841576">문자</a></div></div>
+        <div class="c-row"><span>아버지 신웅기</span><div class="c-btns"><a class="c-btn" href="tel:01041561577">전화</a><a class="c-btn" href="sms:01041561577">문자</a></div></div>
+        <div class="c-row"><span>어머니 정현희</span><div class="c-btns"><a class="c-btn" href="tel:01032661576">전화</a><a class="c-btn" href="sms:01032661576">문자</a></div></div>
+        <div class="c-group-lbl">신부측</div>
+        <div class="c-row"><span>신부 김현지</span><div class="c-btns"><a class="c-btn" href="tel:01043749697">전화</a><a class="c-btn" href="sms:01043749697">문자</a></div></div>
+        <div class="c-row"><span>아버지 김태수</span><div class="c-btns"><a class="c-btn" href="tel:01065389697">전화</a><a class="c-btn" href="sms:01065389697">문자</a></div></div>
+        <div class="c-row"><span>어머니 강선하</span><div class="c-btns"><a class="c-btn" href="tel:01095389697">전화</a><a class="c-btn" href="sms:01095389697">문자</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="reveal">
+    <div class="kicker">GALLERY</div>
+    <h2 class="sec-title">우리의 순간</h2>
+    <div class="gal-grid" id="galGrid"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="reveal">
+    <div class="cal-card">
+      <div class="cal-head">2027.05.29</div>
+      <div class="cal-sub">토요일 오후 12시 30분</div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="timer-table">
+        <div class="t-box"><div class="t-lbl">DAY</div><div class="t-num" id="ddDays">--</div></div>
+        <div class="t-sep">:</div>
+        <div class="t-box"><div class="t-lbl">HOUR</div><div class="t-num" id="ddHours">--</div></div>
+        <div class="t-sep">:</div>
+        <div class="t-box"><div class="t-lbl">MIN</div><div class="t-num" id="ddMins">--</div></div>
+        <div class="t-sep">:</div>
+        <div class="t-box"><div class="t-lbl">SEC</div><div class="t-num" id="ddSecs">--</div></div>
+      </div>
+      <p class="dday-line" id="ddayLine">결혼까지 남은 시간 <strong>--일</strong></p>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="reveal">
+    <div class="kicker">LOCATION</div>
+    <h2 class="sec-title">오시는 길</h2>
+    <div class="venue-addr">경기도 수원시 영통구 봉영로 1612</div>
+    <div class="venue-name">수원 SY컨벤션 9층</div>
+    <a class="venue-tel" href="tel:0312066660">☎ 031-206-6660</a>
+
+    <div class="map-box" id="mapBox">
+      <img id="mapImg" src="../map-b.png" alt="수원 SY컨벤션 약도">
+    </div>
+
+    <div class="nav-row">
+      <a class="nav-btn" href="https://map.naver.com/p/directions/-/127.07491,37.25449,%EC%88%98%EC%9B%90%20SY%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,,PLACE_POI/-/transit">네이버지도</a>
+      <a class="nav-btn" href="https://map.kakao.com/link/to/SY%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%88%98%EC%9B%90,37.25449,127.07491">카카오맵</a>
+      <a class="nav-btn" href="https://maps.google.com/?q=SY%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%88%98%EC%9B%90">구글지도</a>
+    </div>
+
+    <div class="info-card">
+      <div><strong>지하철</strong>수인분당선 영통역 1번 출구 · 도보 약 4분</div>
+      <div><strong>주차 안내</strong>본건물(보보스프라자) · 영통공영주차장 · 플러스타운 · 홈플러스 영통점 (2시간 무료)</div>
+      <div><strong>식사 안내</strong>예식 후 9층 연회장에서 식사가 준비됩니다.</div>
+    </div>
+  </section>
+
+  <!-- ACCOUNTS -->
+  <section class="reveal">
+    <div class="kicker">ACCOUNT</div>
+    <h2 class="sec-title">마음 전하실 곳</h2>
+
+    <div class="acc" id="accGroom">
+      <button type="button" class="acc-head"><span>신랑 측 계좌번호</span><span>⌄</span></button>
+      <div class="acc-body" id="groomAccts"></div>
+    </div>
+    <div class="acc" id="accBride">
+      <button type="button" class="acc-head"><span>신부 측 계좌번호</span><span>⌄</span></button>
+      <div class="acc-body" id="brideAccts"></div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="reveal">
+    <div class="rsvp-card">
+      <h3>참석 여부 전달</h3>
+      <p>소중한 날을 정성껏 준비할 수 있도록<br>참석 여부를 미리 알려주시면 감사하겠습니다.</p>
+      <a class="rsvp-cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc9D9Mwd0QmruAn6OJjDVJ7YFJ9-RMVnTQPMPkdMHOx7uYeJw/viewform" target="_blank" rel="noopener">참석 여부 체크하기</a>
+    </div>
+  </section>
+
+  <footer>
+    신상훈 ♥ 김현지 · 2027.05.29<br>
+    <a class="v-switch" href="../index.html">← 1번째 버전(슬레이트 블루) 보기</a>
+  </footer>
+</main>
+
+<div class="fab-stack">
+  <a class="fab-circle" href="https://docs.google.com/forms/d/e/1FAIpQLSc9D9Mwd0QmruAn6OJjDVJ7YFJ9-RMVnTQPMPkdMHOx7uYeJw/viewform" target="_blank" rel="noopener">참석</a>
+  <a class="fab-circle" href="https://map.naver.com/p/directions/-/127.07491,37.25449,%EC%88%98%EC%9B%90%20SY%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,,PLACE_POI/-/transit" target="_blank" rel="noopener">위치</a>
+  <button type="button" class="fab-circle" id="fabMusic" aria-label="배경음악 켜기/끄기">♪</button>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lightbox-close" id="lightboxClose">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const toastEl = document.getElementById("toast");
+let tTimer;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+function copyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  ta.remove();
+  showToast("계좌번호를 복사했어요");
+}
+
+// Scroll reveal
+const io = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Contacts toggle
+document.getElementById("contactToggle").addEventListener("click", () => {
+  document.getElementById("contactPanel").classList.toggle("open");
+});
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lightboxImg");
+function openLb(src) { lbImg.src = src; lb.classList.add("open"); }
+document.getElementById("lightboxClose").addEventListener("click", () => lb.classList.remove("open"));
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+document.getElementById("mapBox").addEventListener("click", () => openLb(document.getElementById("mapImg").src));
+
+// Gallery (reads shared ../data/gallery.json)
+const galGrid = document.getElementById("galGrid");
+function renderGal(list) {
+  galGrid.innerHTML = "";
+  const slots = Math.max(6, Math.ceil(list.length / 3) * 3);
+  for (let i = 0; i < slots; i++) {
+    const raw = list[i];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gal-cell";
+    if (raw) {
+      const src = raw.startsWith("http") || raw.startsWith("../") ? raw : "../" + raw;
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "웨딩 사진 " + (i + 1);
+      btn.appendChild(img);
+      btn.addEventListener("click", () => openLb(src));
+    }
+    galGrid.appendChild(btn);
+  }
+}
+renderGal(["cover.jpg"]);
+fetch("../data/gallery.json?t=" + Date.now())
+  .then(r => r.ok ? r.json() : null)
+  .then(arr => { if (Array.isArray(arr) && arr.length) renderGal(arr); })
+  .catch(() => {});
+
+// Calendar May 2027
+(function() {
+  const g = document.getElementById("calGrid");
+  ["일","월","화","수","목","금","토"].forEach(d => {
+    const el = document.createElement("div"); el.className = "cal-dn"; el.textContent = d; g.appendChild(el);
+  });
+  for (let i = 0; i < 6; i++) g.appendChild(document.createElement("div"));
+  for (let d = 1; d <= 31; d++) {
+    const el = document.createElement("div");
+    el.className = "cal-c" + (d === 29 ? " wedding" : "");
+    el.innerHTML = d === 29 ? "<span>29</span>" : String(d);
+    g.appendChild(el);
+  }
+})();
+
+// Countdown (live seconds!)
+const target = new Date("2027-05-29T12:30:00+09:00").getTime();
+function tick() {
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById("ddDays").textContent = String(d);
+  document.getElementById("ddHours").textContent = String(h).padStart(2, "0");
+  document.getElementById("ddMins").textContent = String(m).padStart(2, "0");
+  document.getElementById("ddSecs").textContent = String(s).padStart(2, "0");
+  document.getElementById("ddayLine").innerHTML = `결혼까지 남은 시간 <strong>${d}일</strong>`;
+}
+tick();
+setInterval(tick, 1000);
+
+// Accounts
+const ACCTS = {
+  groom: [
+    { who: "신랑 신상훈", num: "우리은행 1002-000-000000 (예시)" },
+    { who: "아버지 신웅기", num: "국민은행 000000-00-000000 (예시)" },
+    { who: "어머니 정현희", num: "국민은행 000000-00-000000 (예시)" }
+  ],
+  bride: [
+    { who: "신부 김현지", num: "신한은행 110-000-000000 (예시)" },
+    { who: "아버지 김태수", num: "농협은행 302-0000-0000-00 (예시)" },
+    { who: "어머니 강선하", num: "농협은행 302-0000-0000-00 (예시)" }
+  ]
+};
+function fillAccts(id, list) {
+  const box = document.getElementById(id);
+  list.forEach(a => {
+    const r = document.createElement("div"); r.className = "acct-row";
+    r.innerHTML = `<div><div class="acct-who">${a.who}</div><div class="acct-num">${a.num}</div></div>`;
+    const b = document.createElement("button"); b.type = "button"; b.className = "copy-btn"; b.textContent = "복사";
+    b.addEventListener("click", () => copyText(a.num.replace(" (예시)", "")));
+    r.appendChild(b); box.appendChild(r);
+  });
+}
+fillAccts("groomAccts", ACCTS.groom);
+fillAccts("brideAccts", ACCTS.bride);
+document.querySelectorAll(".acc-head").forEach(h => {
+  h.addEventListener("click", () => h.parentElement.classList.toggle("open"));
+});
+
+// BGM
+const bgm = document.getElementById("bgm");
+const fabMusic = document.getElementById("fabMusic");
+let muted = false;
+function syncMusic() {
+  fabMusic.textContent = bgm.paused ? "♪" : "⏸";
+  fabMusic.style.opacity = bgm.paused ? "0.75" : "1";
+}
+function playBgm() {
+  if (muted || !bgm.paused) return;
+  bgm.volume = 0.55;
+  bgm.play().then(syncMusic).catch(() => {});
+}
+fabMusic.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (bgm.paused) { muted = false; bgm.volume = 0.55; bgm.play().then(syncMusic).catch(() => {}); }
+  else { muted = true; bgm.pause(); syncMusic(); }
+});
+playBgm();
+["pointerdown", "touchstart", "click"].forEach(ev => {
+  window.addEventListener(ev, () => { if (bgm.paused && !muted) playBgm(); }, { once: true, passive: true });
+});
+syncMusic();
+</script>
+</body>
+</html>
